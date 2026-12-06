@@ -239,11 +239,11 @@ while running:
 
         # Title slowly disappears
         draw_image(
-            title_frame,
-            (WIDTH // 2, 125),
-            700, 150,
-            alpha
-        )
+    title_frame,
+    (WIDTH // 2, 115),
+    900, 280,
+    alpha
+)
 
         # Happy face grows into its gameplay size
         face_size = 150 + (290 * smooth_progress)
@@ -257,8 +257,8 @@ while running:
         # Play button slowly disappears
         play_rect = draw_image(
             play_frame,
-            (WIDTH // 2, 590),
-            250, 100,
+            (WIDTH // 2, 600),
+            400, 180,
             alpha
         )
 
