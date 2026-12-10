@@ -1,3 +1,4 @@
+
 import pygame
 import sys
 import os
@@ -79,6 +80,10 @@ def remove_white_background(image):
             if r > 235 and g > 235 and b > 235:
                 image.set_at((x, y), (255, 255, 255, 0))
 
+    bounds = image.get_bounding_rect()
+    if bounds.width and bounds.height:
+        image = image.subsurface(bounds).copy()
+
     return image
 
 
@@ -98,20 +103,29 @@ sad_animation = load_animation(
     ["frame-23.png", "frame-24.png"]
 )
 
-title_animation = load_animation(
-    UI_DIR,
-    ["title-1.png", "title-2.png"]
-)
+title_animation = [
+    remove_white_background(frame)
+    for frame in load_animation(
+        UI_DIR,
+        ["title-1.png", "title-2.png"]
+    )
+]
 
-play_animation = load_animation(
-    UI_DIR,
-    ["play-1.png", "play-2.png"]
-)
+play_animation = [
+    remove_white_background(frame)
+    for frame in load_animation(
+        UI_DIR,
+        ["play-1.png", "play-2.png"]
+    )
+]
 
-again_animation = load_animation(
-    UI_DIR,
-    ["again-1.png", "again-2.png"]
-)
+again_animation = [
+    remove_white_background(frame)
+    for frame in load_animation(
+        UI_DIR,
+        ["again-1.png", "again-2.png"]
+    )
+]
 
 message_animation = load_animation(
     UI_DIR,
@@ -394,23 +408,23 @@ while running:
 
         draw_image(
             title_frame,
-            (WIDTH // 2, 270),
-            960, 420,
+            (WIDTH // 2, 135),
+            850, 220,
             alpha
         )
 
-        face_size = 150 + (290 * smooth_progress)
+        face_size = 310 + (190 * smooth_progress)
 
         draw_image(
             happy_frame,
-            (WIDTH // 2, HEIGHT // 2),
+            (WIDTH // 2, 470),
             face_size, face_size
         )
 
         play_rect = draw_image(
             play_frame,
-            (WIDTH // 2, 700),
-            850, 360,
+            (WIDTH // 2, 815),
+            760, 220,
             alpha
         )
 
@@ -434,8 +448,8 @@ while running:
 
         draw_image(
             sad_frame,
-            (WIDTH // 2, 400),
-            400, 400
+            (WIDTH // 2, 300),
+            350, 350
         )
 
         if ending_timer < STATIC_FADE_END:
@@ -467,8 +481,8 @@ while running:
 
             draw_image(
                 message_frame,
-                (WIDTH // 2, 590),
-                960, 260,
+                (WIDTH // 2, 585),
+                400, 120,
                 message_alpha
             )
 
@@ -486,8 +500,8 @@ while running:
 
             again_rect = draw_image(
                 again_frame,
-                (WIDTH // 2, 720),
-                760, 260,
+                (WIDTH // 2, 770),
+                560, 200,
                 again_alpha
             )
 
